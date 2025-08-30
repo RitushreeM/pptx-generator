@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPT Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family:Verdana, Geneva, Tahoma, sans-serif;
+            background-color: antiquewhite;
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-2xl">
+
+        <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">Text to Powerpoint Generator</h1>
+
+        <p class="text-gray-600 mb-8 text-center">Transform your text into presentation!</p>
+
+        <form id="pptx-form" class="space-y-6">
+
+            <div>
+                 
+                <label for="input-text" class="block text-sm font-medium text-gray-700 mb-2">Your text here:</label>
+                <textarea id="input-text" name="inputText" rows="10" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3 resize-y" placeholder="Paste your text here..."></textarea>
+
+            </div>
+
+            <div>
+
+                <label for="guidance" class="block text-sm font-medium text-gray-700 mb-2">Guidance:</label>
+                <input type="text" id="guidance" name="guidance" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indogo-500 sm:text-sm p-3" placeholder="Insert special instructions on how ppt is to be structured">
+
+            </div>
+
+            <div>
+
+                <label for="llm-api-key" class="block text-sm font-medium text-gray-700 mb-2">LLM API Key:</label>
+                <input type="password" id="llm-api-key" name="llmApiKey" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3" placeholder="Your LLM API key" required>
+
+            </div>
+
+            <div>
+
+                <label for="pptx-template" class="block text-sm font-medium text-gray-700 mb-2">Upload PowerPoint template (.pptx or .potx):</label>
+                <input type="file" id="pptx-template" name="pptxTemplate" accept=".pptx,.potx" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file: rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" required>
+
+            </div>
+
+            <button type="submit"        class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200"> Generate Presentation
+            </button>
+        </form>
+
+        <div id="status-message" class="mt-6 text-center text-sm text-gray-600 hidden"></div>
+        <div id="error-message" class="mt-6 text-center text-sm text-red-600 hidden"></div>
+        <div id="loading-indicator" class="mt-6 text-center hidden">
+            <p class="mt-2 text-indigo-700">Generating presentation, please wait...</p>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+    
+</body>
+</html>
